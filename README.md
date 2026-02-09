@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 个人博客
 
-## Getting Started
+使用 Next.js + MDX + Tailwind CSS + shadcn/ui 搭建的静态博客。
 
-First, run the development server:
+## 功能特性
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 文章列表展示
+- 文章详情页（支持 MDX）
+- 标签分类
+- 响应式设计
+- 静态导出（适合部署到 Vercel/GitHub Pages）
+
+## 目录结构
+
+```
+my-app/
+├── app/              # Next.js 应用代码
+│   ├── posts/[slug]/ # 文章详情页
+│   ├── about/        # 关于页面
+│   ├── tags/         # 标签页面
+│   ├── layout.tsx    # 根布局
+│   └── page.tsx      # 首页
+├── posts/            # 博客文章（.mdx 文件）
+├── lib/
+│   └── posts.ts      # 文章数据处理
+├── components/ui/    # shadcn/ui 组件
+└── dist/             # 构建输出
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 写作指南
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+在 `posts/` 目录下创建 `.mdx` 文件，格式如下：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```md
+---
+title: "文章标题"
+date: "2024-01-01"
+description: "文章描述"
+tags: ["标签1", "标签2"]
+---
 
-## Learn More
+# 正文内容
 
-To learn more about Next.js, take a look at the following resources:
+支持 Markdown 和 JSX 语法。
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 常用命令
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# 开发模式
+npm run dev
 
-## Deploy on Vercel
+# 构建
+npm run build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# 预览构建结果
+npx serve dist
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 部署到 Vercel
+
+1. 推送代码到 GitHub
+2. 在 Vercel 导入项目
+3. 构建命令保持默认（`next build`）
+4. 输出目录设置为 `dist`

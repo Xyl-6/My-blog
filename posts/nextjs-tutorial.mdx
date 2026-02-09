@@ -1,0 +1,54 @@
+---
+title: "Next.js 入门教程"
+date: "2024-01-15"
+description: "从零开始学习 Next.js，构建现代化的 React 应用"
+tags: ["技术", "Next.js", "React"]
+---
+
+# Next.js 入门教程
+
+Next.js 是一个基于 React 的全栈框架，提供了许多强大的功能。
+
+## 为什么选择 Next.js？
+
+1. **服务端渲染 (SSR)** - 更好的 SEO 和首屏加载速度
+2. **静态站点生成 (SSG)** - 构建时生成静态页面
+3. **文件系统路由** - 简单直观的路由方式
+4. **API 路由** - 内置后端 API 支持
+
+## 快速开始
+
+```bash
+npx create-next-app@latest my-app
+cd my-app
+npm run dev
+```
+
+## 核心概念
+
+### 页面路由
+
+在 `app` 目录下创建文件即可自动生成路由：
+
+- `app/page.tsx` → `/`
+- `app/about/page.tsx` → `/about`
+- `app/posts/[slug]/page.tsx` → `/posts/:slug`
+
+### 数据获取
+
+```typescript
+// 服务端获取数据
+async function getData() {
+  const res = await fetch('https://api.example.com/data');
+  return res.json();
+}
+
+export default async function Page() {
+  const data = await getData();
+  return <div>{data.title}</div>;
+}
+```
+
+## 总结
+
+Next.js 是现代 React 开发的优秀选择，无论是个人博客还是企业应用都能胜任。
